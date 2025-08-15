@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: forex-rate-aggregator
+  
+  datasource:
+    url: jdbc:h2:mem:forexdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:davidm.mbaimbai@gmail.com}
+    password: ${SMTP_PASSWORD:ivmcgbmgsucfgozt}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+      
+  security:
+    user:
+      name: admin
+      password: admin
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:mySecretKey123456789012345678901234567890}
+    expiration: 86400000
+  
+  forex:
+    apis:
+      exchangerate-api:
+        url: https://api.exchangerate-api.com/v4/latest
+        enabled: true
+      fixer:
+        url: https://api.fixer.io/latest
+        api-key: ${FIXER_API_KEY:d44096539aeda63a62ff567a289dbfdc}
+        enabled: true
+      currencyapi:
+        url: https://api.currencyapi.com/v3/latest
+        api-key: ${CURRENCY_API_KEY:cur_live_aY4DRrA63ZxsmRONSXgxBWbzKFvf9Lsi6hSID1Tk}
+        enabled: true
+    markup: 0.10
+    refresh-interval: 3600000
+    
+  email:
+    from: ${EMAIL_FROM:davidm.mbaimbai@gmail.com}
+    verification:
+      url: ${EMAIL_VERIFICATION_URL:http://localhost:8080/api/auth/verify-email}
+      token-expiry-hours: ${EMAIL_VERIFICATION_EXPIRY:24}
+    
+logging:
+  level:
+    com.wiremit: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG

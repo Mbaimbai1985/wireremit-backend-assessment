@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: forex-rate-aggregator-test
+  
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+    
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 0
+
+app:
+  jwt:
+    secret: testSecretKey123456789012345678901234567890
+    expiration: 86400000
+  
+  forex:
+    apis:
+      exchangerate-api:
+        url: http://localhost:8080/mock/exchangerate-api
+        enabled: true
+      fixer:
+        url: http://localhost:8080/mock/fixer
+        api-key: test-key
+        enabled: false
+      currencyapi:
+        url: http://localhost:8080/mock/currencyapi
+        api-key: test-key
+        enabled: false
+    markup: 0.10
+    refresh-interval: 1000
+    
+logging:
+  level:
+    com.wiremit: WARN
+    org.springframework: WARN
+    org.hibernate.SQL: WARN
