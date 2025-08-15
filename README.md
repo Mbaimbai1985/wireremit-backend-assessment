@@ -163,25 +163,6 @@ After signup, check your email and verify:
 GET /api/auth/verify-email?token=your-verification-token
 ```
 
-### 4. Forgot Password
-```bash
-# Request password reset
-curl -X POST http://localhost:8080/api/auth/forgot-password \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "john@example.com"
-  }'
-
-# Reset password with token from email
-curl -X POST http://localhost:8080/api/auth/reset-password \
-  -H "Content-Type: application/json" \
-  -d '{
-    "token": "your-reset-token",
-    "newPassword": "newSecurePassword123",
-    "confirmPassword": "newSecurePassword123"
-  }'
-```
-
 ### 5. Authenticated Requests
 Include the JWT token in all subsequent requests:
 ```bash
